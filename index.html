@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBTI Personality Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== CANVAS BACKGROUND ===== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ===== SCREEN: INTRO ===== -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-container">
+      <div class="badge">v6.7.7 — Heiby`X (Manipulator)</div>
+      <h1 class="intro-title">
+        <span class="glitch" data-text="MBTI">MBTI</span>
+        <br />
+        <span class="title-sub">Personality Scanner</span>
+      </h1>
+      <p class="intro-desc">
+        Cari tau apakah kamu seorang <span class="highlight">mastermind</span>,
+        <span class="highlight">npc</span>,
+        <span class="highlight">overthinker</span>,
+        atau <span class="highlight">makhluk insomnia</span>.
+      </p>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="user-name"
+          class="name-input"
+          placeholder="Nama kamu siapa?"
+          maxlength="30"
+          autocomplete="off"
+        />
+        <div class="input-line"></div>
+      </div>
+
+      <button class="btn-primary" id="btn-start">
+        <span class="btn-text">Mulai Tes</span>
+      </button>
+
+      <p class="warning-text">
+        ⚠️ Warning: hasil tes mungkin terlalu akurat.
+      </p>
+    </div>
+
+    <!-- Floating decorations -->
+    <div class="float-tag tag-1">E/I</div>
+    <div class="float-tag tag-2">N/S</div>
+    <div class="float-tag tag-3">T/F</div>
+    <div class="float-tag tag-4">J/P</div>
+  </div>
+
+  <!-- ===== SCREEN: QUIZ ===== -->
+  <div id="screen-quiz" class="screen">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-label" id="progress-label">0 / 20</div>
+    </div>
+
+    <!-- Session Label -->
+    <div class="session-label" id="session-label">Sesi 1/4</div>
+    <div class="session-title" id="session-title">Energi & Sosial</div>
+
+    <!-- Question Card -->
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-number">01</div>
+      <p class="q-text" id="q-text">Pertanyaan...</p>
+      <div class="choices" id="choices">
+        <button class="choice-btn" id="choice-a">
+          <span class="choice-letter">A</span>
+          <span class="choice-text" id="choice-a-text">Opsi A</span>
+        </button>
+        <button class="choice-btn" id="choice-b">
+          <span class="choice-letter">B</span>
+          <span class="choice-text" id="choice-b-text">Opsi B</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="quiz-footer">
+      <span class="quiz-name" id="quiz-name"></span>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: LOADING ===== -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-container">
+      <div class="loading-brain">🧠</div>
+      <div class="loading-text" id="loading-text">Menganalisis pola pikir kamu...</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-percent" id="loading-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: RESULT ===== -->
+  <div id="screen-result" class="screen">
+    <div class="result-container">
+      <div class="result-header">
+        <div class="result-greeting" id="result-greeting">Hey,</div>
+        <div class="result-username" id="result-username">Username</div>
+      </div>
+
+      <div class="result-type-wrap">
+        <div class="result-type" id="result-type">INTP</div>
+        <div class="result-tagline" id="result-tagline">The Sleep Deprived Scientist</div>
+      </div>
+
+      <div class="result-quote" id="result-quote">"Quote goes here."</div>
+
+      <!-- Dimension Stats -->
+      <div class="stats-grid" id="stats-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Description -->
+      <div class="result-desc-block">
+        <div class="result-desc" id="result-desc">Deskripsi...</div>
+      </div>
+
+      <!-- Strengths & Weaknesses -->
+      <div class="sw-grid">
+        <div class="sw-card sw-strength">
+          <div class="sw-title">✦ Kekuatan</div>
+          <ul class="sw-list" id="result-strengths"></ul>
+        </div>
+        <div class="sw-card sw-weakness">
+          <div class="sw-title">✦ Kelemahan</div>
+          <ul class="sw-list" id="result-weaknesses"></ul>
+        </div>
+      </div>
+
+      <!-- Vibe Character -->
+      <div class="vibe-card" id="vibe-card">
+        <div class="vibe-label">Vibe Character ✨</div>
+        <div class="vibe-text" id="vibe-text">–</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="result-actions">
+        <button class="btn-secondary" id="btn-retry">↺ Tes Ulang</button>
+        <button class="btn-primary" id="btn-share">
+          <span class="btn-text">Share Result</span>
+          <span class="btn-arrow">↗</span>
+        </button>
+      </div>
+
+      <div class="result-footer">
+        Hasil ini 100% tidak resmi • By Lheintsy
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EASTER EGG OVERLAY ===== -->
+  <div id="easter-egg" class="easter-egg hidden">
+    <div class="easter-content">
+      <div class="easter-emoji">🚨</div>
+      <div class="easter-title">SPAM DETECTED</div>
+      <div class="easter-msg">Bro sabar... tes kepribadian ini bukan speedrun challenge. Kamu tipe orang yang skip cutscene ya?</div>
+      <button id="easter-close" class="btn-primary">iye iye maaf 😭</button>
+    </div>
+  </div>
+
+  <!-- ===== SHARE TOAST ===== -->
+  <div id="share-toast" class="share-toast hidden">
+    ✓ Disalin ke clipboard!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
